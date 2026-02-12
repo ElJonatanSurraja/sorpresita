@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>San Valentín 🤍</title>
+
+    <!-- Fuente cute -->
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: 'Nunito', sans-serif;
+            background: linear-gradient(135deg, #ffe4ec, #f3e8ff);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .contenedor {
+            text-align: center;
+            padding: 20px;
+            width: 100%;
+            max-width: 500px;
+            z-index: 2;
+        }
+
+        h1 {
+            font-family: 'Pacifico', cursive;
+            font-size: 2.5rem;
+            color: #5a2a60;
+            margin-bottom: 40px;
+        }
+
+        .botones {
+            position: relative;
+            height: 200px;
+        }
+
+        button {
+            font-size: 1.2rem;
+            padding: 15px 35px;
+            border-radius: 30px;
+            border: none;
+            cursor: pointer;
+            transition: transform 0.2s ease;
+        }
+
+        #btn-si {
+            background-color: #ffb6c1;
+            color: #5a2a60;
+            font-weight: bold;
+        }
+
+        #btn-si:hover {
+            transform: scale(1.05);
+        }
+
+        #btn-no {
+            position: absolute;
+            background-color: #e0c3fc;
+            color: #5a2a60;
+        }
+
+        .mensaje-final {
+            display: none;
+            font-family: 'Pacifico', cursive;
+            font-size: 2.2rem;
+            color: #5a2a60;
+        }
+
+        /* ===== CORAZONES MEJORADOS ===== */
+
+        .corazon {
+            position: fixed;
+            pointer-events: none;
+            animation: flotar 6s linear forwards;
+        }
+
+        @keyframes flotar {
+            0% {
+                transform: translateY(0) scale(1);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-300px) scale(1.4);
+                opacity: 0;
+            }
+        }
+
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 2rem;
+            }
+
+            button {
+                font-size: 1rem;
+                padding: 12px 28px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="contenedor">
+    <!-- TÍTULO CON EMOJI REAL -->
+    <h1 id="titulo">¿Quieres ser mi San Valentín? 🤍</h1>
+
+    <div class="botones" id="zona-botones">
+        <button id="btn-si">Sí</button>
+        <button id="btn-no">No</button>
+    </div>
+
+    <div class="mensaje-final" id="mensaje-final">
+        Muchas gracias amor.
+        <br>
+        Espero que te lo pases super bien, eres la mejor del mundo cariño. 🤍🤍🤍🤍🤍🤍
+    </div>
+</div>
+
+<script>
+    // ===== BOTÓN NO ULTRA ESCAPISTA =====
+    const btnNo = document.getElementById('btn-no');
+    const zona = document.getElementById('zona-botones');
+
+    function moverBoton() {
+
+        const anchoZona = zona.clientWidth;
+        const altoZona = zona.clientHeight;
+
+        const anchoBtn = btnNo.offsetWidth;
+        const altoBtn = btnNo.offsetHeight;
+
+        const maxX = anchoZona - anchoBtn;
+        const maxY = altoZona - altoBtn;
+
+        const x = Math.random() * maxX;
+        const y = Math.random() * maxY;
+
+        btnNo.style.transition = 'left 0.15s ease, top 0.15s ease';
+        btnNo.style.left = x + 'px';
+        btnNo.style.top = y + 'px';
+    }
+
+    // Se mueve cuando el ratón se acerca (más difícil de pillar)
+    document.addEventListener('mousemove', (e) => {
+
+        const rect = btnNo.getBoundingClientRect();
+
+        const distancia = 50; // cuanto mayor, antes huye
+
+        if (
+            e.clientX > rect.left - distancia &&
+            e.clientX < rect.right + distancia &&
+            e.clientY > rect.top - distancia &&
+            e.clientY < rect.bottom + distancia
+        ) {
+            moverBoton();
+        }
+    });
+
+    // En móvil se mueve al intentar tocarlo
+    btnNo.addEventListener('touchstart', (e) => {
+        e.preventDefault();
+        moverBoton();
+    });
+
+    // ===== BOTÓN SÍ =====
+    const btnSi = document.getElementById('btn-si');
+    const titulo = document.getElementById('titulo');
+    const mensajeFinal = document.getElementById('mensaje-final');
+    const zonaBotones = document.getElementById('zona-botones');
+
+    btnSi.addEventListener('click', () => {
+        titulo.style.display = 'none';
+        zonaBotones.style.display = 'none';
+        mensajeFinal.style.display = 'block';
+        lanzarCorazonesConstantes();
+    });
+
+    // ===== CORAZONES CONSTANTES =====
+    function lanzarCorazonesConstantes() {
+        setInterval(() => {
+
+            const corazon = document.createElement('div');
+            corazon.classList.add('corazon');
+            corazon.innerHTML = "🤍";
+
+            const tamaño = Math.random() * 30 + 15;
+            corazon.style.fontSize = tamaño + "px";
+
+            corazon.style.left = Math.random() * window.innerWidth + "px";
+            corazon.style.bottom = "0px";
+
+            document.body.appendChild(corazon);
+
+            setTimeout(() => {
+                corazon.remove();
+            }, 6000);
+
+        }, 200);
+    }
+</script>
+
+</body>
+</html>
